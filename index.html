@@ -4,11 +4,113 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Visual Brevity</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+        color: #192b29;
+        background: #f8faf7;
+      }
+
+      body { margin: 0; line-height: 1.6; }
+      a { color: #215b4e; text-underline-offset: 0.22em; }
+      a:focus-visible { outline: 2px solid #215b4e; outline-offset: 4px; }
+
+      .wrap {
+        width: min(68rem, calc(100% - 2rem));
+        margin-inline: auto;
+      }
+
+      header { border-bottom: 1px solid #d6dfd6; }
+      .menu {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 1.5rem;
+        padding-block: 1rem;
+      }
+
+      .brand { font-weight: 750; }
+      nav { display: flex; gap: 1.25rem; }
+      main { padding-block: clamp(2rem, 6vw, 5rem); }
+      section + section { margin-top: clamp(3rem, 8vw, 6rem); }
+      h1, h2, h3, p { margin: 0; }
+      h1 {
+        margin-bottom: clamp(1.5rem, 4vw, 3rem);
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        line-height: 1.05;
+        letter-spacing: -0.06em;
+      }
+      h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+      .project {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+        align-items: center;
+        border: 1px solid #d6dfd6;
+        border-radius: 1rem;
+        background: #fff;
+      }
+
+      .preview {
+        overflow: hidden;
+        align-self: stretch;
+        border-radius: 1rem 0 0 1rem;
+        background: #f5f8f7;
+      }
+
+      .preview img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 2.15;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      .details { padding: clamp(1rem, 4vw, 2rem); }
+      h3 { font-size: 1.8rem; line-height: 1.2; }
+      .details p { margin-block: 0.5rem 1rem; }
+      .attribution { font-size: 0.8rem; margin-top: 0.5rem; }
+
+      @media (max-width: 42rem) {
+        .project { grid-template-columns: 1fr; }
+        .preview { border-radius: 1rem 1rem 0 0; }
+      }
+    </style>
   </head>
   <body>
-    <main>
+    <header>
+      <div class="menu wrap">
+        <span class="brand">Visual Brevity</span>
+        <nav aria-label="Main navigation">
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
       <h1>Visual Brevity</h1>
-      <p>This sample page is a starting point for the project.</p>
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <article class="project">
+          <div class="preview">
+            <img src="assets/railmap.png" width="1440" height="900"
+              alt="Railmap homepage showing rail network previews for Melbourne and Sydney">
+          </div>
+          <div class="details">
+            <h3>Railmap</h3>
+            <p>Explore interactive rail maps for Melbourne and Sydney, covering metro, suburban and regional services.</p>
+            <a href="https://railmap.visualbrevity.com/">Explore Railmap <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <p class="attribution">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+      </section>
+      <section id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
+        <p>Visual Brevity is a home for my projects, starting with Railmap.</p>
+        <p>More about me at <a href="https://kaneli.net/">Kane Li’s website</a>.</p>
+      </section>
     </main>
   </body>
 </html>
